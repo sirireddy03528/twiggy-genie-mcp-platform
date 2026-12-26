@@ -48,7 +48,7 @@ function App() {
 
   async function apiRequest(endpoint, body) {
     const response = await fetch(
-      `http://127.0.0.1:8000/api/genie/${endpoint}`,
+      `https://twiggy-genie-mcp-platform-1.onrender.com/api/genie/${endpoint}`,
       {
         method: "POST",
         headers: {
