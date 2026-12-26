@@ -47,16 +47,19 @@ function App() {
   }
 
   async function apiRequest(endpoint, body) {
-    const response = await fetch(
-      `https://twiggy-genie-mcp-platform-1.onrender.com/api/genie/${endpoint}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(body)
-      }
-    );
+   const response = await fetch(
+  "https://twiggy-genie-mcp-platform-1.onrender.com/api/genie/chat",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      message: message,
+      city: "Hyderabad"
+    })
+  }
+);
 
     const data = await response.json();
 
