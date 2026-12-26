@@ -1,4 +1,4 @@
-# Twiggy Genie
+﻿# Twiggy Genie
 
 AI-Powered Food Ordering Platform Using Model Context Protocol (MCP).
 
@@ -11,7 +11,7 @@ Twiggy Genie is an AI-powered food ordering platform that helps users discover r
 - Frontend: React, Vite, JavaScript, CSS
 - Backend: Python, FastAPI
 - MCP Integration: FastMCP
-- Database: SQLite, SQLAlchemy
+- Database: PostgreSQL on Render, SQLite for local development, SQLAlchemy
 - Data Processing: Pandas
 
 ## Main Features
@@ -124,3 +124,4 @@ Partial results indicate that some expected behaviors were not fully tested.
 - Payment gateway integration.
 - Personalized recommendations.
 - Production deployment.
+

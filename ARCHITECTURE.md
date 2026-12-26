@@ -1,212 +1,77 @@
-\# Architecture – Twiggy Genie
+﻿# Architecture - Twiggy Genie
 
+## 1. Overview
 
+Twiggy Genie is a food-ordering application that uses the Model Context Protocol (MCP) to connect a React frontend with food-ordering tools implemented in Python.
 
-\## 1. Project Overview
+## 2. Technology Stack
 
+- Frontend: React, Vite, JavaScript, CSS
+- Backend: Python, FastAPI
+- MCP server: FastMCP
+- Database: PostgreSQL on Render, SQLite for local development
+- ORM: SQLAlchemy
+- Data processing: Pandas
+- Deployment: Render
+- Version control: Git and GitHub
 
+## 3. Architecture Diagram
 
-Twiggy Genie is a software project designed to provide its intended functionality through a structured frontend and backend architecture.
-
-
-
-The application separates user interaction, business logic, data processing, and storage into different components to make the system easier to maintain and extend.
-
-
-
-\## 2. Technology Stack
-
-
-
-\- \*\*Frontend:\*\* HTML, CSS, JavaScript (update according to actual implementation)
-
-\- \*\*Backend:\*\* Python
-
-\- \*\*Database:\*\* \[Add your database]
-
-\- \*\*Tools:\*\* Visual Studio Code, Git, GitHub
-
-
-
-\## 3. Project Structure
-
-
-
-```text
-
-twiggy-genie/
-
-│
-
-├── README.md
-
-├── ARCHITECTURE.md
-
-├── backend/
-
-├── frontend/
-
-├── data/
-
-└── evals/
-
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend - Render]
+    B --> C[FastAPI Backend - Render]
+    C --> D[FastMCP Server]
+    D --> E[Business Logic]
+    E --> F[SQLAlchemy]
+    F --> G[PostgreSQL Database]
+    H[CSV Dataset] --> G
 ```
 
-
-
-\## 4. System Architecture
-
-
-
-The application follows a modular architecture consisting of the following layers:
-
-
-
-\### Frontend Layer
-
-\- Provides the user interface.
-
-\- Collects user inputs.
-
-\- Displays application results.
-
-\- Communicates with the backend.
-
-
-
-\### Backend Layer
-
-\- Handles application logic.
-
-\- Processes requests received from the frontend.
-
-\- Performs necessary validations.
-
-\- Returns responses to the frontend.
-
-
-
-\### Data Layer
-
-\- Stores and manages application data.
-
-\- Provides data access to the backend.
-
-\- Supports required data processing operations.
-
-
-
-\## 5. Application Workflow
-
-
-
-1\. The user opens the application.
-
-2\. The frontend displays the interface.
-
-3\. The user provides the required input.
-
-4\. The frontend sends a request to the backend.
-
-5\. The backend processes the request.
-
-6\. Required data operations are performed.
-
-7\. The backend returns the response.
-
-8\. The frontend displays the result to the user.
-
-
-
-\## 6. Communication Flow
-
-
+## 4. Project Structure
 
 ```text
-
-&#x20;       USER
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;   FRONTEND
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;   BACKEND
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;    DATA LAYER
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;   BACKEND RESPONSE
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;   FRONTEND DISPLAY
-
+twiggy-fixed/
+|-- backend/
+|-- frontend/
+|-- data/
+|-- .env.example
+|-- README.md
+|-- ARCHITECTURE.md
 ```
 
+## 5. Application Flow
 
+1. The user interacts with the React frontend.
+2. The frontend sends requests to the FastAPI backend.
+3. The backend communicates with the MCP server.
+4. MCP tools execute the food-ordering operations.
+5. Data is retrieved or updated through the application database.
+6. The response is returned to the frontend.
 
-\## 7. Error Handling
+## 6. Data Model
 
+The application uses restaurant and dish datasets containing 120 restaurants and 3,000 dishes. The database is initialized from the CSV dataset. The ordering workflow supports restaurant discovery, menu browsing, cart management, order placement, tracking, and cancellation.
 
+## 7. Security
 
-\- Validate user inputs before processing.
+- Credentials are configured using environment variables.
+- MCP operations use bearer-token authentication.
+- Actual credentials must not be committed to GitHub.
+- The MCP server runs locally alongside the backend service.
 
-\- Handle invalid requests.
+## 8. Deployment
 
-\- Display meaningful error messages.
+- Frontend: Render Static Site
+- Backend and MCP server: Render Web Service
+- Production database: Render PostgreSQL
+- Backend root directory: backend
+- Frontend root directory: frontend
 
-\- Handle backend and data access errors.
+## 9. Design Trade-offs
 
-
-
-\## 8. Security Considerations
-
-
-
-\- Keep API keys and credentials out of source code.
-
-\- Use environment variables for sensitive information.
-
-\- Validate and sanitize user inputs.
-
-\- Avoid exposing sensitive configuration details.
-
-
-
-\## 9. Future Improvements
-
-
-
-\- Improve application performance.
-
-\- Add new features and functionality.
-
-\- Improve security and input validation.
-
-\- Add automated testing.
-
-\- Improve scalability and maintainability.
-
-
-
-\## 10. Conclusion
-
-
-
-Twiggy Genie uses a modular architecture that separates the frontend, backend, and data management components. This structure supports easier development, testing, debugging, and future enhancements.
-
+- PostgreSQL provides persistent storage in production.
+- SQLite offers a simpler local development setup.
+- MCP separates tool execution from the user interface.
+- Render free-tier services may experience startup delays.
+- Delivery tracking is simulated rather than connected to a real delivery provider.
