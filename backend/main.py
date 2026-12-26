@@ -14,6 +14,7 @@ from orders import router as orders_router
 from auth import get_current_user
 
 from fastapi.middleware.cors import CORSMiddleware
+app = FastAPI()
 from genie import router as genie_router
 
 
@@ -28,7 +29,9 @@ app = FastAPI(title="Twiggy Genie API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "https://twiggy-genie-frontend-jm62.onrender.com",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
