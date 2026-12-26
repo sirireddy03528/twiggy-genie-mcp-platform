@@ -155,7 +155,7 @@ def search_restaurants(
     cuisine: str = "",
     city: str = ""
 ) -> dict:
-    """Search open restaurants in the selected browsing city."""
+    """Search open restaurants in the selected city."""
 
     db = SessionLocal()
 
@@ -163,15 +163,45 @@ def search_restaurants(
         user = get_user(db, access_token)
 
         search_city = city.strip() if city else user.city
+        search_term = cuisine.strip().lower()
 
         query = db.query(Restaurant).filter(
             Restaurant.city.ilike(search_city),
             Restaurant.is_open == True
         )
 
-        if cuisine:
+        vegetarian_terms = [
+            "veg", "vegetarian", "pure veg",
+            "jain", "vegan", "eggetarian"
+        ]
+
+        if search_term in vegetarian_terms:
+            query = query.join(
+                Dish,
+                Dish.restaurant_id == Restaurant.id
+            )
+
+            if search_term == "jain":
+                query = query.filter(
+                    Dish.veg_type.ilike("veg"),
+                    Dish.jain_friendly == True
+                )
+            elif search_term == "eggetarian":
+                query = query.filter(
+                    Dish.veg_type.in_(["veg", "egg"])
+                )
+            else:
+                query = query.filter(
+                    Dish.veg_type.ilike("veg")
+                )
+
+            query = query.distinct()
+
+        elif search_term:
             query = query.filter(
-                Restaurant.cuisine.ilike(f"%{cuisine}%")
+                Restaurant.cuisine.ilike(
+                    f"%{cuisine.strip()}%"
+                )
             )
 
         restaurants = query.all()
