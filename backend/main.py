@@ -12,6 +12,7 @@ from models import Restaurant, Dish, User
 from cart import router as cart_router
 from orders import router as orders_router
 from auth import get_current_user
+from seed import seed_database
 
 from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
@@ -41,7 +42,10 @@ app.include_router(cart_router)
 app.include_router(orders_router)
 app.include_router(genie_router)
 
-Base.metadata.create_all(bind=engine)
+@app.on_event("startup")
+def startup_event():
+    Base.metadata.create_all(bind=engine)
+    seed_database()
 
 
 # Normalize allergen names
