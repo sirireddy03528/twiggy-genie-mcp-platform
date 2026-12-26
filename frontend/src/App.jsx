@@ -46,37 +46,36 @@ function App() {
     ]);
   }
 
-  async function apiRequest(endpoint, body) {
-   const response = await fetch(
-  "https://twiggy-genie-mcp-platform-1.onrender.com/api/genie/chat",
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      message: message,
-      city: "Hyderabad"
-    })
-  }
-);
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        typeof data.detail === "string"
-          ? data.detail
-          : data.error || "Request failed"
-      );
+  
+   async function apiRequest(endpoint, body) {
+  const response = await fetch(
+    `https://twiggy-genie-mcp-platform-1.onrender.com/api/genie/${endpoint}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(30000)
     }
+  );
 
-    if (data.error) {
-      throw new Error(data.error);
-    }
+  const data = await response.json();
 
-    return data;
+  if (!response.ok) {
+    throw new Error(
+      typeof data.detail === "string"
+        ? data.detail
+        : data.error || "Request failed"
+    );
   }
+
+  if (data.error) {
+    throw new Error(data.error);
+  }
+
+  return data;
+}
 
   async function sendMessage(text = message) {
     if (!text.trim() || loading) return;
