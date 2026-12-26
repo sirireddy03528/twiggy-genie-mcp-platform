@@ -154,6 +154,8 @@ if (pendingOrderAction && orderIdMatch) {
   "desserts",
   "dessert",
   "healthy",
+  "vegetarian",
+  "veg",
   "seafood",
   "street food"
 ];
@@ -525,7 +527,9 @@ else if (
   lowerText.includes(preference)
 ) || "";
 
-let searchCity = "";
+let searchCity = selectedCity
+  ? selectedCity.charAt(0).toUpperCase() + selectedCity.slice(1)
+  : "Hyderabad";
 
 if (clarificationPending && selectedCity && pendingCuisine) {
   cuisine = pendingCuisine;
