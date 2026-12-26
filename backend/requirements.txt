@@ -6,3 +6,4 @@ sqlalchemy
 fastmcp
 psycopg2-binary
 psycopg[binary]
+pandas
