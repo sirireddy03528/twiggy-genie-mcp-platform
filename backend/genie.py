@@ -1,6 +1,6 @@
 
 import json
-from pathlib import Path
+import os
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -10,8 +10,6 @@ from fastmcp import Client
 router = APIRouter(prefix="/api/genie", tags=["Genie"])
 
 MCP_URL = "http://127.0.0.1:8001/mcp"
-
-TOKEN_PATH = Path(__file__).resolve().parent.parent / "token.txt"
 
 
 # REQUEST MODELS
@@ -54,22 +52,15 @@ class PlaceOrderRequest(BaseModel):
 # AUTHENTICATION
 
 def get_access_token():
-    if not TOKEN_PATH.exists():
-        raise HTTPException(
-            status_code=500,
-            detail="MCP access token file not found."
-        )
-
-    token = TOKEN_PATH.read_text(encoding="utf-8").strip()
+    token = os.getenv("MCP_ACCESS_TOKEN", "").strip()
 
     if not token:
         raise HTTPException(
             status_code=500,
-            detail="MCP access token is empty."
+            detail="MCP access token is not configured."
         )
 
     return token
-
 
 # MCP CONNECTION
 
